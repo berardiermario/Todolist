@@ -40,11 +40,11 @@
 
         <!-- Liste -->
         <ul class="space-y-3">
-            @foreach($todos as $todo)
+            @foreach($todolist as $todolist)
                 <li class="flex items-center justify-between bg-gray-50 p-4 rounded-xl shadow-sm">
                     
                     <div class="flex items-center gap-3">
-                        <form method="POST" action="{{ route('todolist.update', $todo) }}">
+                        <form method="POST" action="{{ route('todolist.update', $todolist) }}">
                             @csrf
                             @method('PUT')
                             <input 
@@ -52,17 +52,17 @@
                                 onchange="this.form.submit()"
                                 name="is_completed"
                                 value="1"
-                                {{ $todo->is_completed ? 'checked' : '' }}
+                                {{ $todolist->is_completed ? 'checked' : '' }}
                                 class="w-5 h-5 text-indigo-600"
                             >
                         </form>
 
-                        <span class="{{ $todo->is_completed ? 'line-through text-gray-400' : 'text-gray-800' }}">
-                            {{ $todo->title }}
+                        <span class="{{ $todolist->is_completed ? 'line-through text-gray-400' : 'text-gray-800' }}">
+                            {{ $todolist->title }}
                         </span>
                     </div>
 
-                    <form method="POST" action="{{ route('todolist.destroy', $todo) }}">
+                    <form method="POST" action="{{ route('todolist.destroy', $todolist) }}">
                         @csrf
                         @method('DELETE')
                         <button class="text-red-500 hover:text-red-700 transition">

@@ -7,23 +7,23 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TodolistController extends Controller
-{
-    
 
+
+{
     public function __construct()
     {
-        $this->middleware('auth');
+        
     }
 
     // Liste des todos de l'utilisateur connecté
     public function index()
     {
-        $todos = Auth::user()
+        $todolist = Auth::user()
             ->todolists()
             ->latest()
             ->get();
 
-        return view('index', compact('todos'));
+        return view('index', compact('todolist'));
     }
 
     // Création
