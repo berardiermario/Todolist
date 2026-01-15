@@ -6,17 +6,18 @@ namespace App\Models;
 use App\Models\Todolist;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-    use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-        public function todolists()
-{
-    return $this->hasMany(Todolist::class);
-}
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
+    public function todolists()
+    {
+        return $this->hasMany(Todolist::class);
+    }
+    
     /**
      * The attributes that are mass assignable.
      *
@@ -50,7 +51,4 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-
-
-
 }
