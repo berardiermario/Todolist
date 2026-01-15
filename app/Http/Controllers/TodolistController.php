@@ -18,12 +18,12 @@ class TodolistController extends Controller
     // Liste des todos de l'utilisateur connecté
     public function index()
     {
-        $todolist = Auth::user()
+        $todos = Auth::user()
             ->todolists()
             ->latest()
             ->get();
 
-        return response()->json($todolist);
+        return view('index', compact('todos'));
     }
 
     // Création
@@ -40,7 +40,7 @@ class TodolistController extends Controller
             'user_id' => Auth::id(),
         ]);
 
-        return response()->json($todo, 201);
+        return redirect()->route('todolist.index')->with('success', 'Tâche créée avec succès!');
     }
 
     // Affichage d'une todolist
@@ -64,7 +64,7 @@ class TodolistController extends Controller
 
         $todolist->update($validated);
 
-        return response()->json($todolist);
+        return redirect()->route('todolist.index')->with('success', 'Tâche mise à jour!');
     }
 
     // Suppression
@@ -73,7 +73,7 @@ class TodolistController extends Controller
         $this->authorizeTodolist($todolist);
 
         $todolist->delete();
-        return response()->json(['message' => 'Todo supprimée']);
+        return redirect()->route('todolist.index')->with('success', 'Tâche supprimée!');
     }
 
     // Sécurité : vérifie le propriétaire

@@ -20,7 +20,10 @@ Route::middleware('auth')->group(function () {
 
 
 Route::middleware('auth')->group(function () {
-    Route::apiResource('todolists', TodolistController::class);
+    Route::get('/todolist', [TodolistController::class, 'index'])->name('todolist.index');
+    Route::post('/todolist', [TodolistController::class, 'store'])->name('todolist.store');
+    Route::put('/todolist/{todolist}', [TodolistController::class, 'update'])->name('todolist.update');
+    Route::delete('/todolist/{todolist}', [TodolistController::class, 'destroy'])->name('todolist.destroy');
 });
 
 
