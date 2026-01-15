@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Todolist;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class TodolistController extends Controller
+{
+    
+
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    // Liste des todos de l'utilisateur connecté
+    public function index()
+    {
+        $todolist = Auth::user()
+            ->todolists()
+            ->latest()
+            ->get();
+
+        return response()->json($todolist);
+    }
+
+    // Création
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $todolist = Todolist::create([
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+            'user_id' => Auth::id(),
+        ]);
+
+        return response()->json($todo, 201);
+    }
+
+    // Affichage d'une todolist
+    public function show(Todolist $todolist)
+    {
+        $this->authorizeTodolist($todolist);
+
+        return response()->json($todolist);
+    }
+
+    // Mise à jour
+    public function update(Request $request, Todolist $todolist)
+    {
+        $this->authorizeTodolist($todolist);
+
+        $validated = $request->validate([
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'nullable|string',
+            'is_completed' => 'boolean',
+        ]);
+
+        $todolist->update($validated);
+
+        return response()->json($todolist);
+    }
+
+    // Suppression
+    public function destroy(Todolist $todolist)
+    {
+        $this->authorizeTodolist($todolist);
+
+        $todolist->delete();
+        return response()->json(['message' => 'Todo supprimée']);
+    }
+
+    // Sécurité : vérifie le propriétaire
+    private function authorizeTodolist(Todolist $todolist): void
+    {
+        if ($todolist->user_id !== Auth::id()) {
+            abort(403, 'Accès interdit');
+        }
+    }
+
+
+
+
+}
